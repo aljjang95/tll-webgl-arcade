@@ -14,3 +14,15 @@ Play all 8 commercial 60fps HTML5 & WebGL games directly in your desktop or mobi
 | **Baduk First Step** (바둑 첫걸음) | Strategy / Go (Weiqi / Baduk) | [Play Instant ↗](https://baduk.tllhouse.com/?utm_source=global_arcade&utm_medium=webgl_portal&utm_campaign=dualpg_8of8_1210) | [Store (#325336) ↗](https://baduk.tllhouse.com/shop/?utm_source=global_arcade&utm_medium=store_cta&utm_campaign=dualpg_8of8_1210) | [R2 MP4 ↗](https://media.tllhouse.com/945002e8ae62046d56ebe47a99e6fe4b2c3d91c11b085a518531633ea2c3a405.mp4) |
 | **Ggachi** (까치 · 그날의 마을) | Puzzle / Cozy Village Builder | [Play Instant ↗](https://ggachi.tllhouse.com/?utm_source=global_arcade&utm_medium=webgl_portal&utm_campaign=dualpg_8of8_1210) | [Store (#325337) ↗](https://ggachi.tllhouse.com/?shop=1&utm_source=global_arcade&utm_medium=store_cta&utm_campaign=dualpg_8of8_1210) | [R2 MP4 ↗](https://media.tllhouse.com/b5321770c98d186c4cfcc043fe4c19886a0dfe17d011497ba0a5e9cecd431714.mp4) |
 | **Seongbul Online** (성불온라인) | 3D Open-World Action MMORPG | [Play Instant ↗](https://seongbulgo.tllhouse.com/?utm_source=global_arcade&utm_medium=webgl_portal&utm_campaign=dualpg_8of8_1210) | [Store (#325332) ↗](https://seongbulgo.tllhouse.com/?shop=1&utm_source=global_arcade&utm_medium=store_cta&utm_campaign=dualpg_8of8_1210) | [R2 MP4 ↗](https://media.tllhouse.com/1ed21dd234cb826d4ef0e5dea495c5f9c919109147eb900027a593811071550a.mp4) |
+
+## Connected TLL HOUSE Zero-Login Creator & Founder Web Tools
+
+- **Open AI & Creator Web Tools Directory**: https://aljjang95.github.io/tll-free-ai-tools/
+- **4 Free Browser Utilities Hub (`outwork.tllhouse.com`)**: https://outwork.tllhouse.com/
+  - [Solo & SMB AI Automation & Outsourcing 10s ROI Calculator (KO/EN)](https://outwork.tllhouse.com/tools/ai-cost-roi/)
+  - [9:16 Shorts / Reels / TikTok Safe-Zone 1s Checker](https://outwork.tllhouse.com/tools/shorts-reels-safezone/)
+  - [Korean E-Commerce Ad-Law Risk Copy 3s Scanner](https://outwork.tllhouse.com/tools/detail-page-ad-law/)
+  - [Software Outsourcing Quote Bubble & 48h AI Build Calculator](https://outwork.tllhouse.com/tools/app-build-cost-calculator/)
+- **2.5D Auto-Rig & 3-State PNGTuber WebGL Studio**: https://rig.tllhouse.com/
+- **Open-Source & Harness Practical Club**: https://club.tllhouse.com/
+- **B2B2C Agency White-Label Creative Desk**: https://whitelabel.tllhouse.com/
