@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aljjang95.github.io/tll-webgl-arcade/sitemap.xml
