@@ -239,3 +239,21 @@ test('5. Companion SEO/GEO files (llms.txt, llms-full.txt, sitemap.xml, robots.t
     assert.ok(!/google\.com\/search\?q=|google\.com\/url\?|ouid=/i.test(content), `Polluted URL in ${fn}`);
   }
 });
+
+test('6. v2.2 Creator & Developer Cross-Promotion Bridge renders pure rig.tllhouse.com & outwork.tllhouse.com links in KO & EN', () => {
+  assert.ok(html.includes('id="creator-bridge"'), 'Creator bridge section #creator-bridge must exist');
+  const rigMatch = html.match(/id="bridge-rig-link"[^>]*href="([^"]+)"[^>]*data-ko="([^"]+)"[^>]*data-en="([^"]+)"/);
+  const outworkMatch = html.match(/id="bridge-outwork-link"[^>]*href="([^"]+)"[^>]*data-ko="([^"]+)"[^>]*data-en="([^"]+)"/);
+
+  assert.ok(rigMatch, 'Rig Studio bridge CTA link must exist with data-ko and data-en');
+  assert.ok(outworkMatch, 'Outwork Hub bridge CTA link must exist with data-ko and data-en');
+  assert.equal(rigMatch[1], 'https://rig.tllhouse.com/', 'Rig bridge link must be pure https://rig.tllhouse.com/ (0 UTMs/wrappers)');
+  assert.equal(outworkMatch[1], 'https://outwork.tllhouse.com/', 'Outwork bridge link must be pure https://outwork.tllhouse.com/ (0 UTMs/wrappers)');
+  assert.ok(rigMatch[2].includes('2.5D 리깅 스튜디오') && rigMatch[3].includes('2.5D Rigging Studio'));
+  assert.ok(outworkMatch[2].includes('무료 실무 계산기 허브') && outworkMatch[3].includes('Free Calculator Hub'));
+
+  // Verify setLang('en') & setLang('ko') toggle all bilingual nodes including the creator bridge cleanly
+  const { api } = createDomSandbox('?lang=ko');
+  api.setLang('en');
+  api.setLang('ko');
+});

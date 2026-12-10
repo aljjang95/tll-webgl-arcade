@@ -122,3 +122,6 @@ Payment Infrastructure: Dual-PG (PortOne V2 × KG Inicis Store MOI3104387 + Xsol
 - 게임 상세 소개 (KO): 회원 가입이나 설치 없이 브라우저에서 즉시 3D 오픈월드 마계에 입장해 부적 결박과 연꽃 성불기로 민담 귀신을 정화하고, 유료 확률형 소환이 없는 확정형 입문·편의 상점(?shop=1)으로 1클릭 이동할 수 있습니다.
 - Keywords: mmorpg, 3d, webgl, folklore, action-rpg, open-world, exorcist, html5, browser-game, korean-folklore
 
+## v2.2 Creator & Developer Studio Cross-Promotion Bridge (Pure Direct Links)
+- [TLL 2.5D Rigging Studio / 2.5D 리깅 스튜디오](https://rig.tllhouse.com/): Browser-native 2.5D character rigging, breathing & streamer PNGTuber lip-sync studio.
+- [TLL Free Business & Creator Calculator Hub / 무료 실무 계산기 허브](https://outwork.tllhouse.com/): 8 free instant calculators including Dual-PG Fee & Margin Calculator, 48h MVP Quote Estimator, Short-Form Safe-Zone Checker, Ad-Law Scanner, and AI ROI tools.
