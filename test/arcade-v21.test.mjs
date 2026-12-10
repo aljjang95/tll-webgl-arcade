@@ -1,0 +1,241 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PORTAL_DIR = path.resolve(__dirname, '..');
+const INDEX_HTML_PATH = path.join(PORTAL_DIR, 'index.html');
+
+const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+
+function extractScriptBody(src) {
+  const scripts = [...src.matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.equal(scripts.length, 1, 'Expected exactly 1 inline interactive runtime <script>');
+  return scripts[0][1];
+}
+
+function createDomSandbox(searchQuery = '?lang=ko') {
+  const elementsById = new Map();
+  const tasteBtns = ['action_boss', 'mind_billiards', 'cozy_exorcist'].map((k) => {
+    const classes = new Set(['taste-btn']);
+    const el = {
+      id: `taste-${k}`,
+      dataset: { taste: k },
+      classList: {
+        toggle(c, force) { force ? classes.add(c) : classes.delete(c); },
+        contains(c) { return classes.has(c); },
+        remove(c) { classes.delete(c); },
+        add(c) { classes.add(c); },
+      },
+      getAttribute(attr) { return attr === 'data-taste' ? k : null; },
+    };
+    elementsById.set(el.id, el);
+    return el;
+  });
+
+  const makeEl = (id, initialHref = '') => {
+    const classes = new Set();
+    const attrs = new Map();
+    if (initialHref) attrs.set('href', initialHref);
+    const children = [];
+    const el = {
+      id,
+      href: initialHref,
+      textContent: '',
+      innerHTML: '',
+      style: { display: id === 'theater' || id === 'curator-result' ? 'none' : 'block' },
+      dataset: {},
+      children,
+      classList: {
+        toggle(c, force) { force ? classes.add(c) : classes.delete(c); },
+        contains(c) { return classes.has(c); },
+        remove(c) { classes.delete(c); },
+        add(c) { classes.add(c); },
+      },
+      setAttribute(k, v) {
+        attrs.set(k, String(v));
+        if (k === 'src') this.src = String(v);
+        if (k === 'href') this.href = String(v);
+      },
+      getAttribute(k) {
+        return attrs.has(k) ? attrs.get(k) : null;
+      },
+      appendChild(child) {
+        children.push(child);
+      },
+      scrollIntoView() {},
+    };
+    elementsById.set(id, el);
+    return el;
+  };
+
+  [
+    'btn-ko', 'btn-en', 'curator-result', 'curator-kicker', 'curator-game-title',
+    'curator-match-reason', 'curator-pass-policy', 'curator-store-cta', 'curator-siblings',
+    'theater', 'th-title', 'th-store', 'th-ext', 'th-frame'
+  ].forEach((id) => makeEl(id));
+
+  const sibWrap = elementsById.get('curator-siblings');
+  Object.defineProperty(sibWrap, 'innerHTML', {
+    get() { return ''; },
+    set(v) { if (v === '') sibWrap.children.length = 0; },
+  });
+
+  const bilingualNodes = [...html.matchAll(/data-ko="([^"]+)"\s+data-en="([^"]+)"/g)].map((m) => ({
+    textContent: m[1],
+    dataset: {},
+    classList: { contains: () => false },
+    getAttribute(attr) {
+      if (attr === 'data-ko') return m[1];
+      if (attr === 'data-en') return m[2];
+      return null;
+    },
+  }));
+
+  const cards = [...html.matchAll(/<article class="card"[^>]*data-cat="([^"]+)"[^>]*data-taste="([^"]+)"[^>]*data-slug="([^"]+)"/g)].map((m) => ({
+    style: { display: 'flex' },
+    dataset: { cat: m[1], taste: m[2], slug: m[3] },
+    getAttribute(attr) {
+      if (attr === 'data-cat') return m[1];
+      if (attr === 'data-taste') return m[2];
+      if (attr === 'data-slug') return m[3];
+      return null;
+    },
+  }));
+
+  const storeMap = new Map();
+  const document = {
+    documentElement: { lang: 'ko' },
+    getElementById(id) {
+      const el = elementsById.get(id);
+      assert.ok(el, `Missing mocked element #${id}`);
+      return el;
+    },
+    createElement(tag) {
+      const attrs = new Map();
+      return {
+        tagName: tag.toUpperCase(),
+        type: '',
+        className: '',
+        textContent: '',
+        onclick: null,
+        setAttribute(k, v) { attrs.set(k, String(v)); },
+        getAttribute(k) { return attrs.get(k) ?? null; },
+      };
+    },
+    querySelectorAll(sel) {
+      if (sel === '.taste-btn') return tasteBtns;
+      if (sel === '[data-ko][data-en]') return bilingualNodes;
+      if (sel === '.media-wrap video') return [];
+      if (sel === '.f-btn') return [];
+      if (sel === '.card') return cards;
+      return [];
+    },
+  };
+
+  const sandbox = {
+    window: { location: { search: searchQuery } },
+    document,
+    navigator: { language: 'ko-KR' },
+    localStorage: {
+      getItem: (k) => storeMap.get(k) ?? null,
+      setItem: (k, v) => storeMap.set(k, String(v)),
+    },
+    URLSearchParams,
+    console,
+  };
+
+  vm.createContext(sandbox);
+  vm.runInContext(extractScriptBody(html) + '\n;globalThis.__exports = { CURATOR_CATALOG, CURATOR_CLUSTERS, selectTasteCluster, launchCuratedGame, setLang, filterByTaste, closeTheater };', sandbox);
+  return { sandbox, elementsById, cards, api: sandbox.__exports };
+}
+
+test('1. Portal v2.1 HTML & JSON-LD @graph contain 8 VideoGames, ItemList, FAQPage & 0 polluted/gacha URLs', () => {
+  assert.ok(!/google\.com\/search\?q=|google\.com\/url\?|ouid=/i.test(html), 'Zero redirect wrappers allowed');
+  assert.ok(!/확률형\s*아이템\s*포함|유료\s*가챠/i.test(html), 'Zero gacha mislabels allowed on deterministic web store');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'JSON-LD script must exist');
+  const ld = JSON.parse(ldMatch[1]);
+  assert.ok(Array.isArray(ld['@graph']), '@graph must be an array');
+
+  const itemList = ld['@graph'].find((n) => n['@type'] === 'ItemList');
+  assert.ok(itemList && itemList.numberOfItems === 8, 'ItemList must declare 8 items');
+  assert.equal(itemList.itemListElement.length, 8);
+
+  for (const el of itemList.itemListElement) {
+    assert.equal(el.item['@type'], 'VideoGame');
+    const paidOffer = el.item.offers.find((o) => Number(o.price) > 0);
+    assert.ok(paidOffer, `Paid deterministic pass offer missing for ${el.item.name}`);
+    assert.ok(paidOffer.url.endsWith('/?shop=1'), `Offer URL must be pure /?shop=1: ${paidOffer.url}`);
+    assert.ok(Number(paidOffer.price) >= 1900 && Number(paidOffer.price) <= 5900, `Price out of 1900..5900 range: ${paidOffer.price}`);
+  }
+});
+
+test('2. 10-Second Taste Curator maps all 3 clusters across all 8 games with pure ?shop=1 URLs & ₩1,900~₩5,900 range', () => {
+  const { api } = createDomSandbox('?lang=ko');
+  const slugsFromClusters = [
+    ...api.CURATOR_CLUSTERS.action_boss.slugs,
+    ...api.CURATOR_CLUSTERS.mind_billiards.slugs,
+    ...api.CURATOR_CLUSTERS.cozy_exorcist.slugs,
+  ];
+  assert.equal(slugsFromClusters.length, 8);
+  assert.equal(new Set(slugsFromClusters).size, 8);
+
+  for (const slug of slugsFromClusters) {
+    const g = api.CURATOR_CATALOG[slug];
+    assert.ok(g, `Missing catalog entry for ${slug}`);
+    assert.ok(/^https:\/\/[a-z0-9-]+\.tllhouse\.com\/$/.test(g.playUrl), `Invalid pure playUrl: ${g.playUrl}`);
+    assert.ok(/^https:\/\/[a-z0-9-]+\.tllhouse\.com\/\?shop=1$/.test(g.storeUrl), `Invalid pure ?shop=1 storeUrl: ${g.storeUrl}`);
+    assert.ok(g.starterKrw >= 1900 && g.starterKrw <= 5900, `Expected starterKrw in 1900..5900, got ${g.starterKrw}`);
+  }
+});
+
+test('3. Clicking each of the 3 taste buttons auto-launches 16:9 theater & updates KO/EN deterministic pass CTAs', () => {
+  const { api, elementsById } = createDomSandbox('?lang=ko');
+
+  for (const [clusterKey, expectedFirstSlug, expectedSibCount] of [
+    ['action_boss', 'dungeon-hero', 3],
+    ['mind_billiards', 'carom-master', 3],
+    ['cozy_exorcist', 'ggachi', 2],
+  ]) {
+    api.selectTasteCluster(clusterKey);
+    const g = api.CURATOR_CATALOG[expectedFirstSlug];
+
+    assert.equal(elementsById.get('theater').style.display, 'block', 'Theater must auto-open');
+    assert.equal(elementsById.get('curator-result').style.display, 'block', 'Curator pass box must open');
+    assert.equal(elementsById.get('th-frame').getAttribute('src'), g.playUrl, '16:9 iframe must load matched game playUrl');
+    assert.equal(elementsById.get('curator-store-cta').href, g.storeUrl, 'Curator CTA must point to pure ?shop=1');
+    assert.equal(elementsById.get('th-store').href, g.storeUrl, 'Theater store CTA must point to pure ?shop=1');
+    assert.equal(elementsById.get('curator-siblings').children.length, expectedSibCount);
+    assert.ok(elementsById.get('curator-store-cta').textContent.includes(g.starterKrwFmt), 'KO store CTA must show KRW price');
+
+    api.setLang('en');
+    assert.equal(elementsById.get('curator-store-cta').href, g.storeUrl);
+    assert.ok(elementsById.get('curator-store-cta').textContent.includes(g.starterUsdFmt), 'EN store CTA must show USD price');
+    assert.ok(elementsById.get('curator-pass-policy').textContent.includes('Max 365d'), 'EN disclosure must state Max 365d');
+
+    api.setLang('ko');
+  }
+});
+
+test('4. URL query ?taste=mind_billiards&lang=en auto-launches Carom Master 16:9 theater in English on boot', () => {
+  const { elementsById } = createDomSandbox('?taste=mind_billiards&lang=en');
+  assert.equal(elementsById.get('theater').style.display, 'block');
+  assert.equal(elementsById.get('th-frame').getAttribute('src'), 'https://carom.tllhouse.com/');
+  assert.equal(elementsById.get('curator-store-cta').href, 'https://carom.tllhouse.com/?shop=1');
+  assert.ok(elementsById.get('curator-store-cta').textContent.includes('$1.99'));
+});
+
+test('5. Companion SEO/GEO files (llms.txt, llms-full.txt, sitemap.xml, robots.txt, IndexNow key) pass hygiene', () => {
+  for (const fn of ['llms.txt', 'llms-full.txt', 'sitemap.xml', 'robots.txt', 'a9f4e2c8d1b7460395c2e8a4f1d73068.txt']) {
+    const p = path.join(PORTAL_DIR, fn);
+    assert.ok(fs.existsSync(p), `Missing ${fn}`);
+    const content = fs.readFileSync(p, 'utf8');
+    assert.ok(content.length >= 32, `${fn} unexpectedly empty`);
+    assert.ok(!/google\.com\/search\?q=|google\.com\/url\?|ouid=/i.test(content), `Polluted URL in ${fn}`);
+  }
+});

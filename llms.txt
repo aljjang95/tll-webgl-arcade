@@ -20,3 +20,9 @@
 - Publisher: The Luxury Lord (TLL HOUSE / 더 럭셔리 로드), Business Reg. 849-09-03410, Game Producer Reg. 2026-000002, E-Commerce Reg. 2026-Chungnam-Seosan-0101.
 - Pricing & Product Type: Free instant browser gameplay (0MB install); optional deterministic fixed-benefit digital passes and starter packs (`?shop=1`), VAT included, service period up to 365 days from purchase, zero paid gacha/random-box products on the web storefront.
 - Supported Payments: PortOne V2 × KG Inicis (Korean Credit/Debit Cards) and Xsolla Pay Station (#954163: KakaoPay, NaverPay, TossPay, Visa/Mastercard/PayPal Global USD).
+
+## v2.1 Interactive 10-Second Taste-Matching Curator Routes
+- Action Combat & Boss Parry Auto-Curator (`₩1,900~₩4,900` / `$1.99~$3.99`): https://aljjang95.github.io/tll-webgl-arcade/?taste=action_boss
+- Mind Strategy & 3D Physics Billiards Auto-Curator (`₩1,900~₩5,900` / `$1.99~$4.49`): https://aljjang95.github.io/tll-webgl-arcade/?taste=mind_billiards
+- Cozy Puzzle & 3D Folklore Exorcist Auto-Curator (`₩3,900~₩4,900` / `$2.99~$3.99`): https://aljjang95.github.io/tll-webgl-arcade/?taste=cozy_exorcist
+- Companion TLL HOUSE Interactive Narrative Web Service: [Yeondam / 연담](https://yeondam.tllhouse.com/) — Korean Saju & Tarot story companion with AI virtual character Dal-i (for entertainment/reference, operated by TLL HOUSE).
