@@ -257,3 +257,42 @@ test('6. v2.2 Creator & Developer Cross-Promotion Bridge renders pure rig.tllhou
   api.setLang('en');
   api.setLang('ko');
 });
+
+test('7. v2.3 Enhanced VideoGame + ItemList JSON-LD includes KRW & USD offers, PlayAction/BuyAction & 8 Global Paid Badges', () => {
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch);
+  const ld = JSON.parse(ldMatch[1]);
+  const graph = ld['@graph'];
+
+  const itemList = graph.find((n) => n['@type'] === 'ItemList');
+  assert.equal(itemList.itemListElement.length, 8);
+  for (const el of itemList.itemListElement) {
+    const vg = el.item;
+    assert.equal(vg['@type'], 'VideoGame');
+    const krwOffer = vg.offers.find((o) => o.priceCurrency === 'KRW' && Number(o.price) > 0);
+    const usdOffer = vg.offers.find((o) => o.priceCurrency === 'USD' && Number(o.price) > 0);
+    assert.ok(krwOffer && krwOffer.url.endsWith('/?shop=1'), `KRW deterministic offer missing on ${vg.name}`);
+    assert.ok(usdOffer && usdOffer.url.endsWith('/?shop=1'), `USD deterministic offer missing on ${vg.name}`);
+    assert.ok(Array.isArray(vg.potentialAction) && vg.potentialAction.length === 2, `PlayAction/BuyAction missing on ${vg.name}`);
+  }
+
+  // Verify per-card VideoGame microdata and 8/8 Global Paid Conversion Badges
+  const microdataCards = [...html.matchAll(/itemscope itemtype="https:\/\/schema\.org\/VideoGame"/g)];
+  const gpBadges = [...html.matchAll(/class="global-pay-badge"/g)];
+  assert.equal(microdataCards.length, 8, 'All 8 cards must declare VideoGame microdata');
+  assert.equal(gpBadges.length, 8, 'All 8 cards must display Global Paid Conversion Badge');
+});
+
+test('8. v2.3 Pure direct links to yeondam.tllhouse.com & club.tllhouse.com pass 0-wrapper hygiene & bilingual KO/EN toggle', () => {
+  const yeondamTop = html.match(/id="top-yeondam-link"[^>]*href="([^"]+)"/);
+  const clubTop = html.match(/id="top-club-link"[^>]*href="([^"]+)"/);
+  const yeondamCard = html.match(/id="bridge-yeondam-link"[^>]*href="([^"]+)"[^>]*data-ko="([^"]+)"[^>]*data-en="([^"]+)"/);
+  const clubCard = html.match(/id="bridge-club-link"[^>]*href="([^"]+)"[^>]*data-ko="([^"]+)"[^>]*data-en="([^"]+)"/);
+
+  assert.equal(yeondamTop?.[1], 'https://yeondam.tllhouse.com/');
+  assert.equal(clubTop?.[1], 'https://club.tllhouse.com/');
+  assert.equal(yeondamCard?.[1], 'https://yeondam.tllhouse.com/');
+  assert.equal(clubCard?.[1], 'https://club.tllhouse.com/');
+  assert.ok(yeondamCard[2].includes('연담') && yeondamCard[3].includes('Yeondam'));
+  assert.ok(clubCard[2].includes('TLL 빌더 클럽') && clubCard[3].includes('TLL Builder Club'));
+});

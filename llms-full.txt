@@ -125,3 +125,5 @@ Payment Infrastructure: Dual-PG (PortOne V2 × KG Inicis Store MOI3104387 + Xsol
 ## v2.2 Creator & Developer Studio Cross-Promotion Bridge (Pure Direct Links)
 - [TLL 2.5D Rigging Studio / 2.5D 리깅 스튜디오](https://rig.tllhouse.com/): Browser-native 2.5D character rigging, breathing & streamer PNGTuber lip-sync studio.
 - [TLL Free Business & Creator Calculator Hub / 무료 실무 계산기 허브](https://outwork.tllhouse.com/): 8 free instant calculators including Dual-PG Fee & Margin Calculator, 48h MVP Quote Estimator, Short-Form Safe-Zone Checker, Ad-Law Scanner, and AI ROI tools.
+- [Yeondam / 연담 (30s Korean Saju & Tarot Story)](https://yeondam.tllhouse.com/): Interactive Korean Four Pillars & Tarot companion with AI virtual character Dal-i (AI-generated entertainment/reference content · TLL HOUSE).
+- [TLL Builder & Creator Club / TLL 클럽](https://club.tllhouse.com/): Official TLL HOUSE full-stack WebGL & AI builder membership lounge and monetization playbooks.
