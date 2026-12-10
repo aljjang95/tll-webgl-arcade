@@ -1,4 +1,4 @@
-# TLL HOUSE Instant WebGL Arcade v2.5 (8 Zero-Install Commercial HTML5 Browser Games — Global EN Quick-Play & 1-Click USD/KRW Passes)
+# TLL HOUSE Instant WebGL Arcade v2.6 (8 Zero-Install Commercial HTML5 Browser Games — Global EN Quick-Play & 1-Click USD/KRW Passes)
 
 > Official playable portal for 8 commercial zero-install (0MB) 60fps HTML5 & WebGL browser games by TLL HOUSE (The Luxury Lord / 더 럭셔리 로드). Overseas non-Korean browsers automatically load English (`?lang=en`), with 1-click Quick-Play (`?play=<slug>&lang=en`) and direct entry to each game's deterministic digital pass store (`?shop=1`, `$1.99~$4.49 USD` globally via Xsolla Merchant #954163 Cards/PayPal + `₩1,900~₩5,900 KRW` via PortOne V2 Cards/KakaoPay/NaverPay/TossPay, zero paid random lootboxes, maximum pass term 365 days).
 
@@ -25,10 +25,13 @@
 
 ## TLL HOUSE Creator, Developer & Interactive Ecosystem Bridges (Pure Direct Links)
 - [TLL 2.5D Rigging Studio / 2.5D 리깅 스튜디오](https://rig.tllhouse.com/ (EN Studio: https://rig.tllhouse.com/en/ · 1-Click $3.99 OBS HTML Pass: https://rig.tllhouse.com/?shop=1)): Browser-native 2.5D character rigging, breathing deformation, eye-tracking, and streamer PNGTuber lip-sync studio.
-- [TLL 22-Tool Free Creator & Business Calculator Hub / 22종 무료 실무 계산기·제작 툴 허브](https://outwork.tllhouse.com/): 22 free zero-login web tools including Global MoR (Xsolla/Paddle) vs Domestic PG Net-Payout & Tax Comparator, Excel-to-ERP Turnkey ROI Calculator, Dual-PG Fee & Net Margin Calculator, 48h MVP Quote Estimator, Short-Form Safe-Zone Checker, and Ad-Compliance Scanner.
+- [TLL 26-Tool (A–Z) Free Creator & Business Calculator Hub / 26종(A–Z) 무료 실무 계산기·제작 툴 허브](https://outwork.tllhouse.com/): 26 free zero-login (A–Z) web tools including Global MoR (Xsolla/Paddle) vs Domestic PG Net-Payout & Tax Comparator, Excel-to-ERP Turnkey ROI Calculator, Dual-PG Fee & Net Margin Calculator, 48h MVP Quote Estimator, Short-Form Safe-Zone Checker, and Ad-Compliance Scanner.
 - [Yeondam / 연담 (30s Korean Saju & Tarot Story)](https://yeondam.tllhouse.com/): Interactive Korean Four Pillars & Tarot companion with AI virtual character Dal-i (AI-generated entertainment/reference content · TLL HOUSE).
 - [TLL Builder & Creator Club / TLL 클럽](https://club.tllhouse.com/): Official TLL HOUSE full-stack WebGL & AI builder membership lounge and monetization playbooks.
 
 ## Commerce & Compliance Summary (KRW & Global USD Dual-PG)
 - Publisher: The Luxury Lord (TLL HOUSE / 더 럭셔리 로드), Business Reg. 849-09-03410, Game Producer Reg. 2026-000002, E-Commerce Reg. 2026-Chungnam-Seosan-0101.
 - Deterministic Digital Pass Policy: Free 0MB instant browser gameplay; optional deterministic fixed-benefit digital passes (`?shop=1`), VAT included, valid up to 365 days from purchase, zero paid random lootboxes.
+
+## Featured A–Z 26 Free Creator & B2B ROI Tools on outwork.tllhouse.com
+- 26 free zero-login (A–Z) web tools including Solo Turnkey SaaS & Subscription MVP 48h Quote (/tools/saas-mvp-48h-cost-calc/), Multi-Marketplace Price & Review Crawler ROI (/tools/commerce-price-monitor-roi-calc/), Local O2O Geo-Fence Push & Coupon ROI (/tools/o2o-local-push-cvr-calc/), Telecom MDF/IDF & DCIM Digitization ROI (/tools/network-mdf-idf-dcim-roi-calc/), Clinic 3D Anatomy Consult Simulator ROI (/tools/medical-3d-consult-roi-calc/), Global MoR vs Domestic PG Tax/Fee Comparator, Excel-to-ERP Turnkey ROI, Dual-PG Margin, and 9:16 Safe-Zone Checker.
