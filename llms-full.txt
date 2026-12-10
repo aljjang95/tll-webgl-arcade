@@ -123,12 +123,12 @@ Payment Infrastructure: Dual-PG (PortOne V2 × KG Inicis Store MOI3104387 + Xsol
 - Keywords: mmorpg, 3d, webgl, folklore, action-rpg, open-world, exorcist, html5, browser-game, korean-folklore
 
 ## v2.2 Creator & Developer Studio Cross-Promotion Bridge (Pure Direct Links)
-- [TLL 2.5D Rigging Studio / 2.5D 리깅 스튜디오](https://rig.tllhouse.com/): Browser-native 2.5D character rigging, breathing & streamer PNGTuber lip-sync studio.
-- [TLL Free Business & Creator Calculator Hub / 무료 실무 계산기 허브](https://outwork.tllhouse.com/): 20 free zero-login business & creator tools including Dual-PG Fee & Margin Calculator, 48h MVP Quote Estimator, Short-Form Safe-Zone Checker, Ad-Law Scanner, and AI ROI tools.
+- [TLL 2.5D Rigging Studio / 2.5D 리깅 스튜디오](https://rig.tllhouse.com/ (EN Studio: https://rig.tllhouse.com/en/ · 1-Click $3.99 OBS HTML Pass: https://rig.tllhouse.com/?shop=1)): Browser-native 2.5D character rigging, breathing & streamer PNGTuber lip-sync studio.
+- [TLL Free Business & Creator Calculator Hub / 무료 실무 계산기 허브](https://outwork.tllhouse.com/): 22 free zero-login business & creator tools including Dual-PG Fee & Margin Calculator, 48h MVP Quote Estimator, Short-Form Safe-Zone Checker, Ad-Law Scanner, and AI ROI tools.
 - [Yeondam / 연담 (30s Korean Saju & Tarot Story)](https://yeondam.tllhouse.com/): Interactive Korean Four Pillars & Tarot companion with AI virtual character Dal-i (AI-generated entertainment/reference content · TLL HOUSE).
 - [TLL Builder & Creator Club / TLL 클럽](https://club.tllhouse.com/): Official TLL HOUSE full-stack WebGL & AI builder membership lounge and monetization playbooks.
 
-## v2.4 Global English Quick-Play Deep-Links & Updated 20-Tool Ecosystem Hub
+## v2.5 Global English Quick-Play Deep-Links & Updated 22-Tool Ecosystem Hub
 - English Portal Direct Entry: https://aljjang95.github.io/tll-webgl-arcade/?lang=en
 - Dungeon Hero EN 16:9 Quick-Play: https://aljjang95.github.io/tll-webgl-arcade/?play=dungeon-hero&lang=en | 1-Click Store ($3.99 USD): https://dghero.tllhouse.com/?shop=1
 - Blade Surge EN 16:9 Quick-Play: https://aljjang95.github.io/tll-webgl-arcade/?play=blade-surge&lang=en | 1-Click Store ($3.99 USD): https://blade.tllhouse.com/?shop=1
@@ -139,6 +139,6 @@ Payment Infrastructure: Dual-PG (PortOne V2 × KG Inicis Store MOI3104387 + Xsol
 - Ggachi: Memory Village EN 16:9 Quick-Play: https://aljjang95.github.io/tll-webgl-arcade/?play=ggachi&lang=en | 1-Click Store ($2.99 USD): https://ggachi.tllhouse.com/?shop=1
 - Seongbul Online EN 16:9 Quick-Play: https://aljjang95.github.io/tll-webgl-arcade/?play=seongbul-go&lang=en | 1-Click Store ($3.99 USD): https://seongbulgo.tllhouse.com/?shop=1
 - TLL 2.5D Rigging Studio (Pure Direct): https://rig.tllhouse.com/
-- TLL 20-Tool Free Creator & Business Calculator Hub (20 Zero-Login Tools including Global MoR vs PG Tax/Fee Comparator & Excel-to-ERP ROI Calculator): https://outwork.tllhouse.com/
+- TLL 22-Tool Free Creator & Business Calculator Hub (22 Zero-Login Tools including Global MoR vs PG Tax/Fee Comparator & Excel-to-ERP ROI Calculator): https://outwork.tllhouse.com/
 - Yeondam 30s Korean Saju & Tarot Story (AI virtual character Dal-i · entertainment/reference · TLL HOUSE): https://yeondam.tllhouse.com/
 - TLL Builder & Creator Club: https://club.tllhouse.com/

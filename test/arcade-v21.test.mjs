@@ -319,24 +319,24 @@ test('9. v2.4 Overseas English Quick-Play (?play=<slug>&lang=en & non-KR browser
   }
 });
 
-test('10. v2.4 Pure rig.tllhouse.com & outwork.tllhouse.com (20 Free Tools Hub) synced across HTML, JSON-LD v2.4.0, llms.txt & sitemap.xml', () => {
+test('10. v2.4 Pure rig.tllhouse.com & outwork.tllhouse.com (22 Free Tools Hub) synced across HTML, JSON-LD v2.4.0, llms.txt & sitemap.xml', () => {
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const ws = ld['@graph'].find((n) => n['@type'] === 'WebSite' && n.url === 'https://aljjang95.github.io/tll-webgl-arcade/');
-  assert.equal(ws.version, '2.4.0');
+  assert.equal(ws.version, '2.5.0');
 
   const outworkNode = ld['@graph'].find((n) => n.url === 'https://outwork.tllhouse.com/');
   const rigNode = ld['@graph'].find((n) => n.url === 'https://rig.tllhouse.com/');
-  assert.ok(outworkNode && outworkNode.name.includes('20-Tool'), 'JSON-LD must include 20-Tool Outwork WebApplication');
+  assert.ok(outworkNode && outworkNode.name.includes('22-Tool'), 'JSON-LD must include 22-Tool Outwork WebApplication');
   assert.ok(rigNode && rigNode.name.includes('2.5D Rigging Studio'), 'JSON-LD must include Rig Studio WebApplication');
 
   assert.ok(html.includes('id="top-rig-link"') && html.includes('id="top-outwork-link"'));
   assert.ok(html.includes('id="en-quickplay-dock"'));
-  assert.ok(html.includes('(20종)') && html.includes('20 FREE TOOLS'));
+  assert.ok(html.includes('(22종)') && html.includes('22 FREE TOOLS'));
 
   const llmsTxt = fs.readFileSync(path.join(PORTAL_DIR, 'llms.txt'), 'utf8');
   const llmsFullTxt = fs.readFileSync(path.join(PORTAL_DIR, 'llms-full.txt'), 'utf8');
   const sitemapXml = fs.readFileSync(path.join(PORTAL_DIR, 'sitemap.xml'), 'utf8');
-  assert.ok(llmsTxt.includes('20 free zero-login') && llmsTxt.includes('?play=dungeon-hero&lang=en'));
-  assert.ok(llmsFullTxt.includes('20-Tool') && llmsFullTxt.includes('https://outwork.tllhouse.com/'));
+  assert.ok(llmsTxt.includes('22 free zero-login') && llmsTxt.includes('?play=dungeon-hero&lang=en'));
+  assert.ok(llmsFullTxt.includes('22-Tool') && llmsFullTxt.includes('https://outwork.tllhouse.com/'));
   assert.ok(sitemapXml.includes('<loc>https://outwork.tllhouse.com/</loc>') && sitemapXml.includes('<loc>https://rig.tllhouse.com/</loc>'));
 });

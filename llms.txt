@@ -1,4 +1,4 @@
-# TLL HOUSE Instant WebGL Arcade v2.4 (8 Zero-Install Commercial HTML5 Browser Games — Global EN Quick-Play & 1-Click USD/KRW Passes)
+# TLL HOUSE Instant WebGL Arcade v2.5 (8 Zero-Install Commercial HTML5 Browser Games — Global EN Quick-Play & 1-Click USD/KRW Passes)
 
 > Official playable portal for 8 commercial zero-install (0MB) 60fps HTML5 & WebGL browser games by TLL HOUSE (The Luxury Lord / 더 럭셔리 로드). Overseas non-Korean browsers automatically load English (`?lang=en`), with 1-click Quick-Play (`?play=<slug>&lang=en`) and direct entry to each game's deterministic digital pass store (`?shop=1`, `$1.99~$4.49 USD` globally via Xsolla Merchant #954163 Cards/PayPal + `₩1,900~₩5,900 KRW` via PortOne V2 Cards/KakaoPay/NaverPay/TossPay, zero paid random lootboxes, maximum pass term 365 days).
 
@@ -24,8 +24,8 @@
 - Cozy Puzzle & 3D Folklore Exorcist Auto-Curator ($2.99~$3.99 USD / ₩3,900~₩4,900): https://aljjang95.github.io/tll-webgl-arcade/?taste=cozy_exorcist&lang=en
 
 ## TLL HOUSE Creator, Developer & Interactive Ecosystem Bridges (Pure Direct Links)
-- [TLL 2.5D Rigging Studio / 2.5D 리깅 스튜디오](https://rig.tllhouse.com/): Browser-native 2.5D character rigging, breathing deformation, eye-tracking, and streamer PNGTuber lip-sync studio.
-- [TLL 20-Tool Free Creator & Business Calculator Hub / 20종 무료 실무 계산기·제작 툴 허브](https://outwork.tllhouse.com/): 20 free zero-login web tools including Global MoR (Xsolla/Paddle) vs Domestic PG Net-Payout & Tax Comparator, Excel-to-ERP Turnkey ROI Calculator, Dual-PG Fee & Net Margin Calculator, 48h MVP Quote Estimator, Short-Form Safe-Zone Checker, and Ad-Compliance Scanner.
+- [TLL 2.5D Rigging Studio / 2.5D 리깅 스튜디오](https://rig.tllhouse.com/ (EN Studio: https://rig.tllhouse.com/en/ · 1-Click $3.99 OBS HTML Pass: https://rig.tllhouse.com/?shop=1)): Browser-native 2.5D character rigging, breathing deformation, eye-tracking, and streamer PNGTuber lip-sync studio.
+- [TLL 22-Tool Free Creator & Business Calculator Hub / 22종 무료 실무 계산기·제작 툴 허브](https://outwork.tllhouse.com/): 22 free zero-login web tools including Global MoR (Xsolla/Paddle) vs Domestic PG Net-Payout & Tax Comparator, Excel-to-ERP Turnkey ROI Calculator, Dual-PG Fee & Net Margin Calculator, 48h MVP Quote Estimator, Short-Form Safe-Zone Checker, and Ad-Compliance Scanner.
 - [Yeondam / 연담 (30s Korean Saju & Tarot Story)](https://yeondam.tllhouse.com/): Interactive Korean Four Pillars & Tarot companion with AI virtual character Dal-i (AI-generated entertainment/reference content · TLL HOUSE).
 - [TLL Builder & Creator Club / TLL 클럽](https://club.tllhouse.com/): Official TLL HOUSE full-stack WebGL & AI builder membership lounge and monetization playbooks.
 
