@@ -17,7 +17,7 @@ function extractScriptBody(src) {
   return scripts[0][1];
 }
 
-function createDomSandbox(searchQuery = '?lang=ko') {
+function createDomSandbox(searchQuery = '?lang=ko', navLang = 'ko-KR') {
   const elementsById = new Map();
   const tasteBtns = ['action_boss', 'mind_billiards', 'cozy_exorcist'].map((k) => {
     const classes = new Set(['taste-btn']);
@@ -139,7 +139,7 @@ function createDomSandbox(searchQuery = '?lang=ko') {
   const sandbox = {
     window: { location: { search: searchQuery } },
     document,
-    navigator: { language: 'ko-KR' },
+    navigator: { language: navLang },
     localStorage: {
       getItem: (k) => storeMap.get(k) ?? null,
       setItem: (k, v) => storeMap.set(k, String(v)),
@@ -295,4 +295,48 @@ test('8. v2.3 Pure direct links to yeondam.tllhouse.com & club.tllhouse.com pass
   assert.equal(clubCard?.[1], 'https://club.tllhouse.com/');
   assert.ok(yeondamCard[2].includes('연담') && yeondamCard[3].includes('Yeondam'));
   assert.ok(clubCard[2].includes('TLL 빌더 클럽') && clubCard[3].includes('TLL Builder Club'));
+});
+
+test('9. v2.4 Overseas English Quick-Play (?play=<slug>&lang=en & non-KR browser auto-EN) and explicit USD ?shop=1 card CTAs', () => {
+  // Overseas browser with no query string auto-detects English ('en')
+  const { sandbox: enAuto } = createDomSandbox('', 'en-US');
+  assert.equal(enAuto.document.documentElement.lang, 'en', 'Non-Korean browser must auto-boot in English');
+
+  // Direct English Quick-Play deep-link ?play=baduk&lang=en auto-launches Baduk 16:9 theater in English with $4.49 ?shop=1 CTA
+  const { elementsById } = createDomSandbox('?play=baduk&lang=en', 'en-US');
+  assert.equal(elementsById.get('theater').style.display, 'block');
+  assert.equal(elementsById.get('th-frame').getAttribute('src'), 'https://baduk.tllhouse.com/');
+  assert.equal(elementsById.get('th-store').href, 'https://baduk.tllhouse.com/?shop=1');
+  assert.ok(elementsById.get('th-store').textContent.includes('$4.49'));
+
+  // All 8 cards must carry explicit USD price on .btn-store data-en and a crawlable .quick-deeplink
+  const storeEnAttrs = [...html.matchAll(/class="btn-store"[^>]*data-en="([^"]+)"/g)];
+  const quickLinks = [...html.matchAll(/class="quick-deeplink"[^>]*href="([^"]+)"/g)];
+  assert.equal(storeEnAttrs.length, 8, 'All 8 cards must have .btn-store data-en');
+  assert.equal(quickLinks.length, 8, 'All 8 cards must have .quick-deeplink');
+  for (const m of storeEnAttrs) {
+    assert.ok(/\$\d+\.\d{2}\s+USD/.test(m[1]) && m[1].includes('?shop=1'), `Missing explicit USD or ?shop=1 in: ${m[1]}`);
+  }
+});
+
+test('10. v2.4 Pure rig.tllhouse.com & outwork.tllhouse.com (20 Free Tools Hub) synced across HTML, JSON-LD v2.4.0, llms.txt & sitemap.xml', () => {
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const ws = ld['@graph'].find((n) => n['@type'] === 'WebSite' && n.url === 'https://aljjang95.github.io/tll-webgl-arcade/');
+  assert.equal(ws.version, '2.4.0');
+
+  const outworkNode = ld['@graph'].find((n) => n.url === 'https://outwork.tllhouse.com/');
+  const rigNode = ld['@graph'].find((n) => n.url === 'https://rig.tllhouse.com/');
+  assert.ok(outworkNode && outworkNode.name.includes('20-Tool'), 'JSON-LD must include 20-Tool Outwork WebApplication');
+  assert.ok(rigNode && rigNode.name.includes('2.5D Rigging Studio'), 'JSON-LD must include Rig Studio WebApplication');
+
+  assert.ok(html.includes('id="top-rig-link"') && html.includes('id="top-outwork-link"'));
+  assert.ok(html.includes('id="en-quickplay-dock"'));
+  assert.ok(html.includes('(20종)') && html.includes('20 FREE TOOLS'));
+
+  const llmsTxt = fs.readFileSync(path.join(PORTAL_DIR, 'llms.txt'), 'utf8');
+  const llmsFullTxt = fs.readFileSync(path.join(PORTAL_DIR, 'llms-full.txt'), 'utf8');
+  const sitemapXml = fs.readFileSync(path.join(PORTAL_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(llmsTxt.includes('20 free zero-login') && llmsTxt.includes('?play=dungeon-hero&lang=en'));
+  assert.ok(llmsFullTxt.includes('20-Tool') && llmsFullTxt.includes('https://outwork.tllhouse.com/'));
+  assert.ok(sitemapXml.includes('<loc>https://outwork.tllhouse.com/</loc>') && sitemapXml.includes('<loc>https://rig.tllhouse.com/</loc>'));
 });
