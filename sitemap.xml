@@ -1,12 +1,202 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aljjang95.github.io/tll-webgl-arcade/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://dghero.tllhouse.com/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://blade.tllhouse.com/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://eclipse.tllhouse.com/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://carom.tllhouse.com/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://janggi.tllhouse.com/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://baduk.tllhouse.com/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://ggachi.tllhouse.com/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://seongbulgo.tllhouse.com/</loc><lastmod>2026-12-10</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://aljjang95.github.io/tll-webgl-arcade/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aljjang95.github.io/tll-webgl-arcade/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aljjang95.github.io/tll-webgl-arcade/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aljjang95.github.io/tll-webgl-arcade/"/>
+    <video:video>
+      <video:thumbnail_loc>https://media.tllhouse.com/ff39cf114ef551eec7694ac3e86b94018b7b9a602de2a7b4a25097b3d0fcb14d.jpg</video:thumbnail_loc>
+      <video:title>Dungeon Hero — 0MB 3D Hack &amp; Slash ARPG (던전히어로) — Instant WebGL Gameplay</video:title>
+      <video:description>Survive dense 3D monster swarms, chain dodge-cancels, equip 3D loot sets instantly, and unleash full-screen Awakening skills in pure HTML5 WebGL.</video:description>
+      <video:content_loc>https://media.tllhouse.com/df0ca6534dd75997fdad4aabb7edd97043b993a2a88d0544d95618d26d89bc52.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-10T01:35:00+09:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://media.tllhouse.com/990c38bc4e4d9492603b477f5146da7b20cb91231ae85e4f8266a5d3e0a4db96.jpg</video:thumbnail_loc>
+      <video:title>Blade Surge — 0.2s Iaido Dodge-Cancel Action (블레이드 서지) — Instant WebGL Gameplay</video:title>
+      <video:description>Pull entire waves with vacuum skills and cleave them in one 0.2-second dodge-cancel Iaido burst at 60fps in your browser.</video:description>
+      <video:content_loc>https://media.tllhouse.com/b50cc5bf2be30d3e3c0ffe31c4a41e4002930dba6fbfe488956f18908255a577.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-10T01:35:00+09:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://media.tllhouse.com/a691834d58fa4f9f43d6c391cb676915f31ab91eb4a69c535a3696d681d00e5b.jpg</video:thumbnail_loc>
+      <video:title>Eclipse Edge — 0.1s Precision Parry Boss Action (이클립스 엣지) — Instant WebGL Gameplay</video:title>
+      <video:description>Read boss telegraphs as the Eclipse shifts combat rules, deflect within 0.1s to shatter Break gauges, and trigger Moon-Sever executions.</video:description>
+      <video:content_loc>https://media.tllhouse.com/9e508cf4da43347cfd5c223c3774d406a5b50e4bac8b77c909f0e2b52d0c783c.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-10T01:35:00+09:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://media.tllhouse.com/faf9d02423077ba53c417b9788505306cc9dafd858eb58b84bd53371790b79ef.jpg</video:thumbnail_loc>
+      <video:title>Carom Master — True Physics 3-Cushion Billiards (카롬 마스터) — Instant WebGL Gameplay</video:title>
+      <video:description>Visualize ghost-ball thickness, English spin tips, kiss-avoidance trajectories, and 3-cushion rail physics with instant shot replay.</video:description>
+      <video:content_loc>https://media.tllhouse.com/cc540d0ec6ba5fadd32b51277736ede62cd9c8e41cecbbb86c6f242c5e9b4d1a.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-10T01:35:00+09:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://media.tllhouse.com/b8a2736083ca26f5dd83783823452ae518e8ef6b1a51214ab89ed0da67e0fa85.jpg</video:thumbnail_loc>
+      <video:title>Topgoal Janggi 3D — Korean Chess &amp; Tactical Puzzles (탑골 장기 3D) — Instant WebGL Gameplay</video:title>
+      <video:description>Play carved 3D wooden Korean Chess against tiered AI masters, solve 3-move cannon-check tactical puzzles, and analyze critical blunders.</video:description>
+      <video:content_loc>https://media.tllhouse.com/e7adbf1b1a4b6bd3e3e2a456a754c4a7187a338ad6fdb6c67904a8f1273cbe2f.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-10T01:35:00+09:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://media.tllhouse.com/7556c395d6febbd77399c22c4aa647869ed431a419024a6920651f18545f8a19.jpg</video:thumbnail_loc>
+      <video:title>Baduk First Step — 73 Tsumego Dojo &amp; Go AI Tutor (바둑 첫걸음) — Instant WebGL Gameplay</video:title>
+      <video:description>Learn Go from 30-kyu basics across 29 interactive courses, 73 Life-and-Death (Tsumego) &amp; Snapback puzzles, and AI post-game move review.</video:description>
+      <video:content_loc>https://media.tllhouse.com/945002e8ae62046d56ebe47a99e6fe4b2c3d91c11b085a518531633ea2c3a405.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-10T01:35:00+09:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://media.tllhouse.com/2fac098c9fb476c4e58ef0f6bb7ed124cc75e936273e97adba9bf46994c04271.jpg</video:thumbnail_loc>
+      <video:title>Ggachi — Illustrated Memory Jigsaw &amp; Hanok Village (까치 · 그날의 마을) — Instant WebGL Gameplay</video:title>
+      <video:description>Snap large illustrated Korean market &amp; village jigsaw pieces corner-first to earn coins and expand your golden-hour Hanok &amp; Giwa town.</video:description>
+      <video:content_loc>https://media.tllhouse.com/b5321770c98d186c4cfcc043fe4c19886a0dfe17d011497ba0a5e9cecd431714.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-10T01:35:00+09:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://media.tllhouse.com/20dbf181fd36d8098c8baf6fadd5f5a32f633fda3b781ff29af8b11060c427aa.jpg</video:thumbnail_loc>
+      <video:title>Seongbul Online — 3D Folklore Exorcist MMORPG (성불온라인) — Instant WebGL Gameplay</video:title>
+      <video:description>Kite restless folklore spirits across 3D lantern graveyards, bind them with talismans (1·2·3), and purify them with Lotus skills (4) to fill your Spirit Codex.</video:description>
+      <video:content_loc>https://media.tllhouse.com/1ed21dd234cb826d4ef0e5dea495c5f9c919109147eb900027a593811071550a.mp4</video:content_loc>
+      <video:duration>29</video:duration>
+      <video:publication_date>2026-12-10T01:35:00+09:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aljjang95.github.io/tll-webgl-arcade/llms.txt</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aljjang95.github.io/tll-webgl-arcade/llms-full.txt</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dghero.tllhouse.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://dghero.tllhouse.com/?shop=1</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://blade.tllhouse.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://blade.tllhouse.com/?shop=1</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://eclipse.tllhouse.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://eclipse.tllhouse.com/?shop=1</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://carom.tllhouse.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://carom.tllhouse.com/?shop=1</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://janggi.tllhouse.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://janggi.tllhouse.com/?shop=1</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://baduk.tllhouse.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://baduk.tllhouse.com/?shop=1</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://ggachi.tllhouse.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://ggachi.tllhouse.com/?shop=1</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://seongbulgo.tllhouse.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://seongbulgo.tllhouse.com/?shop=1</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
 </urlset>
